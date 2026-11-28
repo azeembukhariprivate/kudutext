@@ -1,0 +1,359 @@
+KUDUTEXT is already open.	KUDUTEXT ist schon geöffnet.
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	weniger als eine Sekunde
+{0} h {1} min	{0} Std. {1} Min.
+{0} min {1} s	{0} Min. {1} Sek.
+The download of {0} stopped part way. Check the internet connection; it carries on from where it stopped.	Der Download von {0} hat mittendrin aufgehört. Prüfen Sie die Internetverbindung; er macht dort weiter, wo er aufgehört hat.
+{0} couldn't be downloaded (the site said {1}).	{0} konnte nicht heruntergeladen werden (die Website meldete {1}).
+The downloaded {0} didn't check out, so it wasn't kept. Please try again.	Die heruntergeladene Datei {0} hat die Prüfung nicht bestanden und wurde nicht behalten. Bitte versuchen Sie es noch einmal.
+The FFmpeg download didn't have ffmpeg.exe in it.	Im FFmpeg-Download war keine ffmpeg.exe.
+{0}.new	{0}.new
+The FFmpeg download couldn't be opened. Please try again.	Der FFmpeg-Download konnte nicht geöffnet werden. Bitte versuchen Sie es noch einmal.
+.mkv	.mkv
+(subtitles in picture)	(Untertitel im Bild)
+(subtitles)	(Untertitel)
+srt	srt
+a plain file name is needed	ein einfacher Dateiname wird gebraucht
+FFmpeg couldn't be started: {0}	FFmpeg konnte nicht gestartet werden: {0}
+FFmpeg stopped{0}	FFmpeg hat aufgehört{0}
+ (code {0}).	(Code {0}).
+{0}.json	{0}.json
+Afrikaans	Afrikaans
+Albanian	Albanian
+Amharic	Amharic
+Arabic	Arabic
+Armenian	Armenian
+Assamese	Assamese
+Azerbaijani	Azerbaijani
+Bashkir	Bashkir
+Basque	Basque
+Belarusian	Belarusian
+Bengali	Bengali
+Bosnian	Bosnian
+Breton	Breton
+Bulgarian	Bulgarian
+Cantonese	Cantonese
+Catalan	Catalan
+Chinese	Chinese
+Croatian	Croatian
+Czech	Czech
+Danish	Danish
+Dutch	Dutch
+English	English
+Estonian	Estonian
+Faroese	Faroese
+Finnish	Finnish
+French	French
+Galician	Galician
+Georgian	Georgian
+German	German
+Greek	Greek
+Gujarati	Gujarati
+Haitian Creole	Haitian Creole
+Hausa	Hausa
+Hawaiian	Hawaiian
+Hebrew	Hebrew
+Hindi	Hindi
+Hungarian	Hungarian
+Icelandic	Icelandic
+Indonesian	Indonesian
+Italian	Italian
+Japanese	Japanese
+Javanese	Javanese
+Kannada	Kannada
+Kazakh	Kazakh
+Khmer	Khmer
+Korean	Korean
+Lao	Lao
+Latin	Latin
+Latvian	Latvian
+Lingala	Lingala
+Lithuanian	Lithuanian
+Luxembourgish	Luxembourgish
+Macedonian	Macedonian
+Malagasy	Malagasy
+Malay	Malay
+Malayalam	Malayalam
+Maltese	Maltese
+Maori	Maori
+Marathi	Marathi
+Mongolian	Mongolian
+Myanmar	Myanmar
+Nepali	Nepali
+Norwegian	Norwegian
+Nynorsk	Nynorsk
+Occitan	Occitan
+Pashto	Pashto
+Persian	Persian
+Polish	Polish
+Portuguese	Portuguese
+Punjabi	Punjabi
+Romanian	Romanian
+Russian	Russian
+Sanskrit	Sanskrit
+Serbian	Serbian
+Shona	Shona
+Sindhi	Sindhi
+Sinhala	Sinhala
+Slovak	Slovak
+Slovenian	Slovenian
+Somali	Somali
+Spanish	Spanish
+Sundanese	Sundanese
+Swahili	Swahili
+Swedish	Swedish
+Tagalog	Tagalog
+Tajik	Tajik
+Tamil	Tamil
+Tatar	Tatar
+Telugu	Telugu
+Thai	Thai
+Tibetan	Tibetan
+Turkish	Turkish
+Turkmen	Turkmen
+Ukrainian	Ukrainian
+Urdu	Urdu
+Uzbek	Uzbek
+Vietnamese	Vietnamese
+Welsh	Welsh
+Yiddish	Yiddish
+Yoruba	Yoruba
+Find it by itself	Selbst erkennen
+Reading the sound	Der Ton wird gelesen
+{0}.wav	{0}.wav
+The file isn't there any more.	Die Datei ist nicht mehr da.
+Listening	Hört zu
+Saving	Speichern
+The text files couldn't be saved there (no permission). Choose another folder in the options.	Die Textdateien konnten dort nicht gespeichert werden (keine Berechtigung). Wählen Sie in den Optionen einen anderen Ordner.
+Theme	Design
+Model	Model
+Language	Sprache
+Translate	Translate
+Formats	Formats
+Quick, for clear speech	Schnell, für klare Sprache
+The best balance of speed and accuracy	Die beste Mischung aus Tempo und Genauigkeit
+Most accurate, slowest	Am genauesten, am langsamsten
+Models	Models
+{0}.part	{0}.part
+the speech model	das Sprachmodell
+The start isn't a time (like 00:01:02.500).	Der Anfang ist keine Zeitangabe (wie 00:01:02.500).
+The end isn't a time (like 00:01:02.500).	Das Ende ist keine Zeitangabe (wie 00:01:02.500).
+It ends before it starts.	Es endet, bevor es beginnt.
+It starts before the line above.	Es beginnt vor der Zeile darüber.
+Missing theme resource {0}	Missing theme resource {0}
+Light	Hell
+Styles	Styles
+Dark	Dunkel
+Subtitles (.srt), for most players	Untertitel (.srt), für die meisten Player
+Subtitles (.vtt), for web pages	Untertitel (.vtt), für Webseiten
+Text (.txt), the words only	Text (.txt), nur die Wörter
+Application	Application
+auto	auto
+The speech engine couldn't be started: {0}	Die Sprach-Engine konnte nicht gestartet werden: {0}
+The speech engine stopped{0}	Die Sprach-Engine hat aufgehört{0}
+No sound could be read from this file. It may have no sound, or be a kind Windows can't play (getting FFmpeg in Settings lets KUDUTEXT read more kinds of file).	Aus dieser Datei ließ sich kein Ton lesen. Vielleicht hat sie keinen Ton, oder Windows kann diese Art nicht abspielen (mit FFmpeg aus den Einstellungen kann KUDUTEXT mehr Dateiarten lesen).
+no sound	kein Ton
+No sound could be read from this file. It may have no sound, or be damaged.	Aus dieser Datei ließ sich kein Ton lesen. Vielleicht hat sie keinen Ton oder ist beschädigt.
+Error message shown: {0}	Error message shown: {0}
+All files	Alle Dateien
+Save	Speichern
+Cancel	Abbrechen
+Match case	Groß-/Kleinschreibung beachten
+Check the text · {0}	Den Text prüfen · {0}
+Play a line to hear it, correct its words or times, then save. {0}	Spielen Sie eine Zeile ab, um sie zu hören, korrigieren Sie ihre Wörter oder Zeiten und speichern Sie dann. {0}
+Language: {0}.	Sprache: {0}.
+Play	Abspielen
+Play the chosen line (Ctrl+Space)	Die gewählte Zeile abspielen (Strg+Leertaste)
+Split	Teilen
+Split the line where the cursor is (Ctrl+Enter)	Die Zeile an der Cursorposition teilen (Strg+Eingabe)
+Join with next	Mit der nächsten verbinden
+Join the chosen line with the one after it	Die gewählte Zeile mit der folgenden verbinden
+Remove	Entfernen
+Remove the chosen line	Die gewählte Zeile entfernen
+Find	Suchen
+Replace with	Ersetzen durch
+Next	Nächster
+Replace all	Alle ersetzen
+Close	Schließen
+Save the text and the subtitle files again (Ctrl+S)	Den Text und die Untertiteldateien noch einmal speichern (Strg+S)
+Save the changes to the text?	Die Änderungen am Text speichern?
+1 line needs a look	1 Zeile muss angesehen werden
+{0} lines need a look	{0} Zeilen müssen angesehen werden
+not saved yet	noch nicht gespeichert
+Click into a line first, then put the cursor where it should be split.	Klicken Sie zuerst in eine Zeile und setzen Sie den Cursor dorthin, wo sie geteilt werden soll.
+Put the cursor between two words of the line to split it there.	Setzen Sie den Cursor zwischen zwei Wörter der Zeile, um sie dort zu teilen.
+Choose a line that has another line after it.	Wählen Sie eine Zeile, auf die noch eine Zeile folgt.
+Type the words to find first.	Geben Sie zuerst die zu suchenden Wörter ein.
+"{0}" wasn't found.	„{0}“ wurde nicht gefunden.
+Replaced {0} in {1}.	{0} in {1} ersetzt.
+Line {0} needs a look before saving: {1}	Zeile {0} muss vor dem Speichern angesehen werden: {1}
+It couldn't be saved: {0}	Konnte nicht gespeichert werden: {0}
+Saved: {0}	Gespeichert: {0}
+Play this line	Diese Zeile abspielen
+Start	Anfang
+End	Ende
+Words	Wörter
+Problem	Problem
+Playing	Wird abgespielt
+The video or recording isn't there any more, so the line can't be played.	Das Video oder die Aufnahme ist nicht mehr da, daher kann die Zeile nicht abgespielt werden.
+The line can't be played: no speakers or headphones were found.	Die Zeile kann nicht abgespielt werden: Es wurden keine Lautsprecher oder Kopfhörer gefunden.
+The line can't be played: Windows can't play this kind of file.	Die Zeile kann nicht abgespielt werden: Windows kann diese Dateiart nicht abspielen.
+Speech to text and subtitles, on your PC	Sprache zu Text und Untertitel, auf Ihrem PC
+Add files	Dateien hinzufügen
+Choose videos or recordings (Ctrl+O)	Videos oder Aufnahmen wählen (Strg+O)
+Settings	Einstellungen
+About KUDUTEXT	Über KUDUTEXT
+Stop	Stopp
+Try again	Noch einmal versuchen
+Drop videos or recordings here	Videos oder Aufnahmen hier ablegen
+MP4, MKV, MOV, AVI, WMV, MP3, WAV, M4A, FLAC and more. They're done one after another, on this PC.	MP4, MKV, MOV, AVI, WMV, MP3, WAV, M4A, FLAC und mehr. Sie werden nacheinander auf diesem PC bearbeitet.
+Choose files	Dateien wählen
+Clear finished	Fertige entfernen
+A file is being turned into text. Stop it and close KUDUTEXT?\n\nIt starts again from the beginning next time.	Eine Datei wird gerade in Text umgewandelt. Stoppen und KUDUTEXT schließen?\n\nSie beginnt beim nächsten Mal wieder von vorn.
+Accuracy	Genauigkeit
+Language spoken	Gesprochene Sprache
+Value	Wert
+Key	Schlüssel
+Write it in English (translate)	Auf Englisch schreiben (übersetzen)
+Speech in any language becomes English text	Sprache in jeder Sprache wird zu englischem Text
+Save as	Speichern als
+Save to	Speichern in
+Change	Änderung
+Where should the text files go?	Wohin sollen die Textdateien?
+Next to each file	Neben jede Datei
+ready on this PC	auf diesem PC bereit
+{0} to download once, the first time	{0}, einmalig beim ersten Mal herunterzuladen
+Next to each video or recording	Neben jedes Video oder jede Aufnahme
+Choose videos or recordings	Videos oder Aufnahmen wählen
+Videos and recordings|{0}	Videos und Aufnahmen|{0}
+That kind of file can't be turned into text. Choose a video or a recording (MP4, MKV, MOV, MP3, WAV, M4A and more).	Diese Dateiart lässt sich nicht in Text umwandeln. Wählen Sie ein Video oder eine Aufnahme (MP4, MKV, MOV, MP3, WAV, M4A und mehr).
+1 file was left out: only videos and recordings can be turned into text.	1 Datei wurde ausgelassen: Nur Videos und Aufnahmen lassen sich in Text umwandeln.
+{0} files were left out: only videos and recordings can be turned into text.	{0} Dateien wurden ausgelassen: Nur Videos und Aufnahmen lassen sich in Text umwandeln.
+The text for this file couldn't be read. Add the file again to turn it into text again.	Der Text zu dieser Datei konnte nicht gelesen werden. Fügen Sie die Datei noch einmal hinzu, um sie erneut in Text umzuwandeln.
+The video isn't there any more.	Das Video ist nicht mehr da.
+Working	In Arbeit
+{0} waiting	{0} warten
+{0} done	{0} fertig
+{0} couldn't be done	{0} konnten nicht erledigt werden
+Nothing in the list yet	Noch nichts in der Liste
+The speech engine is missing. Please install KUDUTEXT again.	Die Sprach-Engine fehlt. Bitte installieren Sie KUDUTEXT neu.
+Getting the {0} speech model ({1})	Das Sprachmodell {0} wird geholt ({1})
+This happens once. After that everything works without the internet, and your files never leave this PC.	Das passiert einmal. Danach funktioniert alles ohne Internet, und Ihre Dateien verlassen diesen PC nie.
+{0} of {1} · {2}. This happens once; after that it all works without the internet.	{0} von {1} · {2}. Das passiert einmal; danach funktioniert alles ohne Internet.
+The {0} speech model wasn't downloaded	Das Sprachmodell {0} wurde nicht heruntergeladen
+It carries on from where it stopped when you try again.	Beim nächsten Versuch macht es dort weiter, wo es aufgehört hat.
+The {0} speech model couldn't be downloaded	Das Sprachmodell {0} konnte nicht heruntergeladen werden
+The {0} speech model couldn't be saved	Das Sprachmodell {0} konnte nicht gespeichert werden
+{0} {1} is available	{0} {1} ist verfügbar
+Check text	Text prüfen
+Read through the text, correct it and save again	Den Text durchlesen, korrigieren und wieder speichern
+Into video	Ins Video
+Put the subtitles into the video	Die Untertitel ins Video einfügen
+Show files	Dateien zeigen
+Take it off the list	Von der Liste nehmen
+Starting	Beim Start
+No speech was found	Es wurde keine Sprache gefunden
+It couldn't be done.	Es konnte nicht erledigt werden.
+Stopped	Gestoppt
+Waiting · {0} · {1}	Wartet · {0} · {1}
+into English	ins Englische
+Done	Fertig
+Couldn't be done	Konnte nicht erledigt werden
+Waiting	Wartet
+The text files aren't there any more.	Die Textdateien sind nicht mehr da.
+Settings · KUDUTEXT	Einstellungen · KUDUTEXT
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Speech models on this PC	Sprachmodelle auf diesem PC
+Each one is downloaded once, the first time it's used. Removing one frees its space; it's downloaded again if it's needed.	Jedes wird einmal heruntergeladen, wenn es zum ersten Mal gebraucht wird. Entfernen gibt seinen Platz frei; bei Bedarf wird es neu heruntergeladen.
+Open the models folder	Den Modellordner öffnen
+FFmpeg	FFmpeg
+A free video tool, used to put subtitles into videos and to read kinds of file Windows can't. It's downloaded once, the first time it's needed.	Ein kostenloses Videowerkzeug, um Untertitel in Videos einzufügen und Dateiarten zu lesen, die Windows nicht kann. Es wird einmal heruntergeladen, wenn es zum ersten Mal gebraucht wird.
+Updates	Updates
+Check for a new KUDUTEXT version when it starts	Beim Start nach einer neuen KUDUTEXT-Version suchen
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	Fragt GitHub nur nach der neuesten Versionsnummer. Ohne Nachfrage wird nichts heruntergeladen.
+FFmpeg {0} is on this PC.	FFmpeg {0} ist auf diesem PC.
+Not downloaded yet ({0}).	Noch nicht heruntergeladen ({0}).
+It couldn't be removed now (it may be in use). Try again when nothing is being done.	Konnte jetzt nicht entfernt werden (vielleicht in Gebrauch). Versuchen Sie es noch einmal, wenn nichts läuft.
+Get it now	Jetzt holen
+Getting FFmpeg: {0} of {1}	FFmpeg wird geholt: {0} von {1}
+· on this PC	· auf diesem PC
+· not downloaded	· nicht heruntergeladen
+Remove the {0} speech model? It frees {1}, and is downloaded again if it's needed.	Das Sprachmodell {0} entfernen? Es gibt {1} frei und wird bei Bedarf neu heruntergeladen.
+KUDUTEXT	KUDUTEXT
+Version {0} · Speech to text and subtitles, on your PC	Version {0} · Sprache zu Text und Untertitel, auf Ihrem PC
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	Lizenz
+MIT · free and open source	MIT · frei und quelloffen
+View	Ansehen
+Source code	Quellcode
+Speech engine	Sprach-Engine
+whisper.cpp (MIT licence)	whisper.cpp (MIT licence)
+Speech models	Sprachmodelle
+Whisper models by OpenAI (MIT licence), downloaded from Hugging Face the first time	Whisper-Modelle von OpenAI (MIT-Lizenz), beim ersten Mal von Hugging Face heruntergeladen
+Reading sound	Ton lesen
+NAudio (MIT licence) and Windows' own Media Foundation	NAudio (MIT-Lizenz) und die eigene Media Foundation von Windows
+Videos	Videos
+FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (GPL-Lizenz), beim ersten Bedarf heruntergeladen
+Third-party	Drittanbieter
+Third-party notices	Hinweise zu Drittanbietern
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT arbeitet nur auf Ihrem Computer. Ihre Videos und Aufnahmen verlassen ihn nie: Das Internet wird nur genutzt, um einmal ein Sprachmodell und FFmpeg herunterzuladen und nach einer neuen Version zu suchen.
+Check for updates	Nach Updates suchen
+Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
+KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} ist verfügbar. Die Download-Seite öffnen?
+You have the latest version.	Sie haben die neueste Version.
+Couldn't check for updates. Check your internet connection and try again.	Konnte nicht nach Updates suchen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+Subtitles into the video · {0}	Untertitel ins Video · {0}
+As subtitles that can be turned on and off	Als Untertitel, die sich ein- und ausschalten lassen
+Quick, and the picture isn't changed. Most players show them (VLC, Windows Media Player, many TVs); if not, turn them on in the player.	Schnell, und das Bild wird nicht verändert. Die meisten Player zeigen sie (VLC, Windows Media Player, viele Fernseher); falls nicht, schalten Sie sie im Player ein.
+Written into the picture	Ins Bild geschrieben
+Always shown, on any player, phone or website. Takes longer, because the whole video is made again.	Immer zu sehen, auf jedem Player, Handy oder jeder Website. Dauert länger, weil das ganze Video neu erstellt wird.
+Small	Klein
+Normal	Normal
+Large	Groß
+Size of the words	Schriftgröße
+Show the video	Das Video zeigen
+The new video is saved beside the original, which isn't changed.	Das neue Video wird neben dem Original gespeichert, das nicht verändert wird.
+This uses FFmpeg, a free video tool. It's downloaded once ({0}) when you start.	Dafür wird FFmpeg genutzt, ein kostenloses Videowerkzeug. Es wird beim Start einmal heruntergeladen ({0}).
+The video is being made. Stop it and close?	Das Video wird erstellt. Stoppen und schließen?
+Saved as "{0}" next to the video.	Als „{0}“ neben dem Video gespeichert.
+Saved as "{0}" in {1}.	Als „{0}“ in {1} gespeichert.
+Getting FFmpeg, once…	FFmpeg wird einmalig geholt…
+Getting FFmpeg, once: {0} of {1}	FFmpeg wird einmalig geholt: {0} von {1}
+There's no speech in this file's text, so there are no subtitles to add.	Im Text dieser Datei gibt es keine Sprache, daher gibt es keine Untertitel zum Einfügen.
+{0}.unfinished{1}	{0}.unfinished{1}
+Writing the subtitles into the picture	Die Untertitel werden ins Bild geschrieben
+Adding the subtitles	Die Untertitel werden eingefügt
+Saved "{0}".	„{0}“ gespeichert.
+Stopped. Nothing was saved.	Gestoppt. Es wurde nichts gespeichert.
+The video couldn't be made. {0}	Das Video konnte nicht erstellt werden. {0}
+The video couldn't be saved: {0}	Das Video konnte nicht gespeichert werden: {0}
+{0} line	{0} Zeile
+{0} lines	{0} Zeilen
+{0} time	{0}-mal
+{0} times	{0}-mal
+Videos and recordings	Videos und Aufnahmen
+Finding who speaks	Es wird ermittelt, wer spricht
+Speaker {0}	Sprecher {0}
+Not a WAV file.	Keine WAV-Datei.
+Only 16-bit WAV files are read.	Es werden nur 16-Bit-WAV-Dateien gelesen.
+The WAV file has no sound in it.	In der WAV-Datei ist kein Ton.
+the voice model	das Stimmmodell
+Speakers	Sprecher
+Add a speaker	Einen Sprecher hinzufügen
+Add someone else who speaks, then choose them on their lines	Fügen Sie eine weitere sprechende Person hinzu und wählen Sie sie dann bei ihren Zeilen
+Name of speaker {0}	Name von Sprecher {0}
+Who speaks	Wer spricht
+Speaker	Sprecher
+Say who is speaking	Sagen, wer spricht
+Each line is marked Speaker 1, Speaker 2 and so on. You can give them names in Check text.	Jede Zeile wird mit Sprecher 1, Sprecher 2 und so weiter markiert. Unter Text prüfen können Sie ihnen Namen geben.
+Find out how many by itself	Selbst herausfinden, wie viele
+{0} people speak	{0} Personen sprechen
+How many people speak	Wie viele Personen sprechen
+Getting the voice model that tells speakers apart ({0})	Das Stimmmodell, das Sprecher unterscheidet, wird geholt ({0})
+The voice model wasn't downloaded	Das Stimmmodell wurde nicht heruntergeladen
+The voice model couldn't be downloaded	Das Stimmmodell konnte nicht heruntergeladen werden
+The voice model couldn't be saved	Das Stimmmodell konnte nicht gespeichert werden

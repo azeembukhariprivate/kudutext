@@ -450,7 +450,7 @@ namespace Kudutext.Views
             });
             Step("Settings window", () => Show(new SettingsWindow(main)));
             Step("About window", () => Show(About.Build(main)));
-            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات") })
+            foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات"), ("ta", "அமைப்புகள்") })
                 Step("In another language: " + code, () =>
                 {
                     LangUi.Use(code);
