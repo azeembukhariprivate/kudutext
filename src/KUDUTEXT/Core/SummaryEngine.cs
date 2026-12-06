@@ -170,7 +170,11 @@ namespace Kudutext.Core
             _http.Dispose();
             try
             {
-                if (!_process.HasExited) _process.Kill();
+                if (!_process.HasExited)
+                {
+                    _process.Kill();
+                    _process.WaitForExit(5000); // Kill only asks; wait until it has gone, so its files are free
+                }
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is System.ComponentModel.Win32Exception)
             {

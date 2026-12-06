@@ -130,6 +130,7 @@ namespace Kudutext.Views
                 Note("summary: " + w.Summary.Replace(Environment.NewLine, " | "));
                 Expect(run.Result && w.Summary.Trim().Length > 20, "a summary, got: " + w.Note);
                 Expect(Summarizer.Load(job) == w.Summary, "kept beside the text");
+                try { Wait(() => System.Diagnostics.Process.GetProcessesByName("llama-server").Length == 0, 10); } catch (TimeoutException) { }
                 Expect(System.Diagnostics.Process.GetProcessesByName("llama-server").Length == 0, "the engine closed afterwards");
                 Screenshots.One(w, "Summary made");
                 var file = Path.Combine(_temp, w.SuggestedName);
