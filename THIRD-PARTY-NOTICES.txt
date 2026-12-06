@@ -124,3 +124,40 @@ Corporation) for the ONNX version.
 https://github.com/wenet-e2e/wespeaker
 https://github.com/k2-fsa/sherpa-onnx
 https://www.apache.org/licenses/LICENSE-2.0
+
+8. llama.cpp (b12650)
+---------------------
+The summary engine (the engine\summary folder: llama-server.exe, llama.dll and the
+ggml files), built from its source code. It runs only while a summary is made and
+is reached only from this PC (127.0.0.1).
+https://github.com/ggml-org/llama.cpp
+
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+9. Qwen3-4B summary model (Qwen3-4B-Q4_K_M.gguf)
+-----------------------------------------------
+Not installed with KUDUTEXT: downloaded the first time a summary is made, from
+Qwen's own page on Hugging Face (a fixed version), and checked against the
+SHA-256 checksum written in KUDUTEXT.
+Apache License 2.0. Copyright Alibaba Cloud (the Qwen team).
+https://huggingface.co/Qwen/Qwen3-4B-GGUF
+https://www.apache.org/licenses/LICENSE-2.0

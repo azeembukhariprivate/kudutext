@@ -299,7 +299,6 @@ Videos	Videos
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (GPL-Lizenz), beim ersten Bedarf heruntergeladen
 Third-party	Drittanbieter
 Third-party notices	Hinweise zu Drittanbietern
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT arbeitet nur auf Ihrem Computer. Ihre Videos und Aufnahmen verlassen ihn nie: Das Internet wird nur genutzt, um einmal ein Sprachmodell und FFmpeg herunterzuladen und nach einer neuen Version zu suchen.
 Check for updates	Nach Updates suchen
 Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} ist verfügbar. Die Download-Seite öffnen?
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	Das Stimmmodell, das Spr
 The voice model wasn't downloaded	Das Stimmmodell wurde nicht heruntergeladen
 The voice model couldn't be downloaded	Das Stimmmodell konnte nicht heruntergeladen werden
 The voice model couldn't be saved	Das Stimmmodell konnte nicht gespeichert werden
+the summary model	das Zusammenfassungsmodell
+There's no speech in it to sum up.	Es enthält keine Sprache, die sich zusammenfassen lässt.
+The summary model gave no answer.	Das Zusammenfassungsmodell hat keine Antwort gegeben.
+The summary engine is missing. Installing KUDUTEXT again puts it back.	Das Zusammenfassungsprogramm fehlt. Wenn Sie KUDUTEXT neu installieren, ist es wieder da.
+The summary engine couldn't be started: {0}	Das Zusammenfassungsprogramm konnte nicht gestartet werden: {0}
+The summary engine stopped: {0}	Das Zusammenfassungsprogramm hat angehalten: {0}
+The summary engine took too long to start.	Das Zusammenfassungsprogramm brauchte zu lange zum Starten.
+no reason given	kein Grund genannt
+The summary engine said {0}: {1}	Das Zusammenfassungsprogramm meldete {0}: {1}
+The summary engine's answer couldn't be read.	Die Antwort des Zusammenfassungsprogramms konnte nicht gelesen werden.
+Summary	Zusammenfassung
+A short summary of what was said, made on this PC	Eine kurze Zusammenfassung des Gesagten, auf diesem PC erstellt
+Writes short summaries	Schreibt kurze Zusammenfassungen
+on this PC	auf diesem PC
+not downloaded	nicht heruntergeladen
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	Das Zusammenfassungsmodell entfernen? Es gibt {0} frei und wird bei Bedarf erneut heruntergeladen.
+Summaries	Zusammenfassungen
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (MIT-Lizenz) mit dem Qwen3-Modell (Apache-2.0-Lizenz), beim ersten Mal heruntergeladen
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	KUDUTEXT arbeitet nur auf Ihrem Computer. Ihre Videos und Aufnahmen verlassen ihn nie: Das Internet wird nur genutzt, um einmal die Modelle und FFmpeg herunterzuladen und nach einer neuen Version zu suchen.
+Summary · {0}	Zusammenfassung · {0}
+Copy	Kopieren
+Save as…	Speichern unter…
+Make the summary	Zusammenfassung erstellen
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	Der Text wurde nach dieser Zusammenfassung korrigiert. Erstellen Sie sie neu, um den korrigierten Text zusammenzufassen.
+Made on this PC. You can change it here before copying or saving it.	Auf diesem PC erstellt. Sie können sie hier ändern, bevor Sie sie kopieren oder speichern.
+The summary model is downloaded once ({0}) when you start.	Das Zusammenfassungsmodell wird beim Start einmal heruntergeladen ({0}).
+The summary is being made. Stop it and close?	Die Zusammenfassung wird erstellt. Anhalten und schließen?
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	Ein Zusammenfassungsmodell liest den Text auf diesem PC und schreibt eine kurze Zusammenfassung: worum es geht, die wichtigsten Punkte und was zu tun ist. Nichts wird irgendwohin gesendet. Es braucht etwa 4 GB freien Arbeitsspeicher, und eine lange Aufnahme kann einige Minuten dauern.
+Make it again	Neu erstellen
+Getting the summary model, once…	Das Zusammenfassungsmodell wird geholt, nur einmal…
+Getting the summary model, once: {0} of {1}	Das Zusammenfassungsmodell wird geholt, nur einmal: {0} von {1}
+Starting the summary model…	Das Zusammenfassungsmodell startet…
+Reading the text: part {0} of {1}…	Der Text wird gelesen: Teil {0} von {1}…
+Writing the summary…	Die Zusammenfassung wird geschrieben…
+Stopped. The summary wasn't made.	Angehalten. Die Zusammenfassung wurde nicht erstellt.
+The summary couldn't be made. {0}	Die Zusammenfassung konnte nicht erstellt werden. {0}
+Save the summary	Zusammenfassung speichern
+Text files	Textdateien
+The summary couldn't be saved: {0}	Die Zusammenfassung konnte nicht gespeichert werden: {0}

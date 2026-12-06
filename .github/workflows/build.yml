@@ -102,6 +102,58 @@ jobs:
         shell: pwsh
         run: Copy-Item -Recurse engine-build/engine out/KUDUTEXT/engine
 
+      - name: Summary engine from the cache
+        id: summary
+        uses: actions/cache@v5
+        with:
+          path: summary-build
+          key: llama-cpp-b12650-x64-cpu-dl-noopenmp-1
+
+      - name: Build the summary engine (llama.cpp b12650, from its source)
+        if: steps.summary.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $src = "$env:RUNNER_TEMP/llama.cpp"
+          git clone -q --depth 1 --branch b12650 https://github.com/ggml-org/llama.cpp $src
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          # The tag must still point at the commit it pointed at when the summary was added.
+          if ((git -C $src rev-parse HEAD) -ne "dd53f70d089f8b57db9d9e4f44f3201a16668637") { Write-Host "Unexpected llama.cpp commit"; exit 1 }
+          # Only llama-server, with every kind of processor's fastest code, nothing downloaded and no web page.
+          cmake -S $src -B "$env:RUNNER_TEMP/lb" -A x64 -DBUILD_SHARED_LIBS=ON -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON `
+            -DGGML_OPENMP=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_SUBPROCESS=OFF `
+            -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_APP=OFF
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          cmake --build "$env:RUNNER_TEMP/lb" --config Release --target llama-server -j 4
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          New-Item -ItemType Directory -Force summary-build/summary | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/lb/bin/Release/llama-server.exe", "$env:RUNNER_TEMP/lb/bin/Release/*.dll" summary-build/summary/
+          # The Visual C++ runtime next to it, as for the speech engine.
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC14*.CRT" -Directory | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $crt) { Write-Host "No Visual C++ runtime found"; exit 1 }
+          Copy-Item "$($crt.FullName)\msvcp140.dll", "$($crt.FullName)\vcruntime140.dll", "$($crt.FullName)\vcruntime140_1.dll" summary-build/summary/
+          Get-ChildItem summary-build -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+
+      - name: Put the summary engine next to the app
+        shell: pwsh
+        run: Copy-Item -Recurse summary-build/summary out/KUDUTEXT/engine/summary
+
+      - name: Small summary model from the cache (for the self-test only)
+        id: summarymodel
+        uses: actions/cache@v5
+        with:
+          path: test-summary
+          key: qwen3-0.6b-q8-9465e63
+
+      - name: Download the small summary model (for the self-test only)
+        if: steps.summarymodel.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force test-summary | Out-Null
+          Invoke-WebRequest https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf -OutFile test-summary/Qwen3-0.6B-Q8_0.gguf
+          $sha = (Get-FileHash -Algorithm SHA256 test-summary/Qwen3-0.6B-Q8_0.gguf).Hash.ToLower()
+          if ($sha -ne "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031") { Write-Host "Wrong checksum: $sha"; Remove-Item test-summary -Recurse; exit 1 }
+
       - name: Voice model and a two-person recording (for the self-test only)
         shell: pwsh
         run: |
@@ -147,15 +199,18 @@ jobs:
           $sha = (Get-FileHash -Algorithm SHA256 test-ffmpeg/ffmpeg.zip).Hash.ToLower()
           if ($sha -ne "60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba") { Write-Host "Wrong checksum: $sha"; Remove-Item test-ffmpeg -Recurse; exit 1 }
 
-      - name: Self-test the app (reading sound, downloads, real speech to text, its files, checking the text, subtitles into a video, every screen)
+      - name: Self-test the app (reading sound, downloads, real speech to text, its files, checking the text, summaries, subtitles into a video, every screen)
         shell: pwsh
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: |
+          # The samples and the small summary model together (outside the cached folders).
+          New-Item -ItemType Directory -Force self-test-samples | Out-Null
+          Copy-Item engine-build/samples/*, test-summary/Qwen3-0.6B-Q8_0.gguf self-test-samples/
           $model = (Resolve-Path test-model/ggml-tiny.bin).Path
-          $samples = (Resolve-Path engine-build/samples).Path
+          $samples = (Resolve-Path self-test-samples).Path
           $ffmpeg = (Resolve-Path test-ffmpeg/ffmpeg.zip).Path
           $p = Start-Process -FilePath out/KUDUTEXT/KUDUTEXT.exe -ArgumentList '--self-test', '--model', "`"$model`"", '--samples', "`"$samples`"", '--ffmpeg', "`"$ffmpeg`"" -PassThru
-          if (-not $p.WaitForExit(1080000)) { $p.Kill(); Write-Host "Self-test timed out"; exit 1 }
+          if (-not $p.WaitForExit(1980000)) { $p.Kill(); Write-Host "Self-test timed out"; Get-Content out/KUDUTEXT/self-test.log -ErrorAction SilentlyContinue; exit 1 }
           Get-Content out/KUDUTEXT/self-test.log -ErrorAction SilentlyContinue
           Remove-Item out/KUDUTEXT/self-test.log -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { Write-Host "Self-test failed with exit code $($p.ExitCode)"; exit 1 }

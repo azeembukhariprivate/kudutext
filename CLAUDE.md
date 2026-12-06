@@ -81,8 +81,15 @@ Versions below 1.0 were built and tested by CI but never released.
 - The speech engine is whisper.cpp 1.9.5 built from source in CI (pinned commit, all CPU variants, no OpenMP) with the
   Visual C++ runtime DLLs copied next to it; it isn't in git. The self-test gets the tiny model (SHA-1 checked) and
   whisper.cpp's `samples/jfk.mp3`.
-- Nothing about the user is sent anywhere. The internet is used only for the speech model, voice model and FFmpeg downloads and the update check.
+- Nothing about the user is sent anywhere. The internet is used only for the speech model, voice model, summary model and FFmpeg downloads and the update check.
 - To move to a newer FFmpeg, change `Ffmpeg.Package` (version, URL, size, SHA-256) and the workflow's self-test download.
+- Summary (1.4): `Core/Summary.cs` (`SummaryModel`: Qwen3-4B Q4_K_M, Apache-2.0, pinned by Hugging Face commit, size and
+  SHA-256, in the models folder; `Summarizer`: the text as lines with a time every minute and the speaker's name, parts of
+  at most 5000 estimated tokens, notes per part, put together a few at a time when they don't fit, `Shorten` last; kept
+  as `Texts\{id}.summary.txt`; `ChatJson`). `Core/SummaryEngine.cs` runs llama.cpp's `llama-server` (b12650, built from
+  source in CI into `engine\summary`) on 127.0.0.1 at a free port, offline, with no web page, closed with the app by a job
+  object. `Views/SummaryWindow.cs` gets the model once, makes, keeps, copies and saves it. The model's instructions stay in
+  English (the files carry "lang.py: only Lang.T texts"). The self-test uses Qwen3-0.6B Q8_0.
 - Who is speaking (1.2): `Core/Speakers.cs`: `Fbank` (Kaldi's 80 bands every 10 ms, Hamming window, each band less its
   average; checked against a numpy version in the tests), `OnnxVoicePrints` (WeSpeaker ResNet34 via ONNX Runtime, 256
   numbers per line, `VoiceModel` in `SpeechModels.cs`: from sherpa-onnx's GitHub releases, SHA-256 checked), and

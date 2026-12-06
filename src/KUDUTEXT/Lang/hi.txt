@@ -299,7 +299,6 @@ Videos	वीडियो
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (GPL लाइसेंस), पहली बार ज़रूरत पड़ने पर डाउनलोड होता है
 Third-party	तीसरे पक्ष के
 Third-party notices	तीसरे पक्ष की सूचनाएँ
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT केवल आपके कंप्यूटर पर काम करता है। आपके वीडियो और रिकॉर्डिंग इससे बाहर नहीं जाते: इंटरनेट का उपयोग केवल एक बार वाणी मॉडल और FFmpeg डाउनलोड करने, और नया संस्करण जाँचने के लिए होता है।
 Check for updates	अपडेट जाँचें
 Couldn't find any published version yet.	अभी तक कोई प्रकाशित संस्करण नहीं मिला।
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} उपलब्ध है। डाउनलोड पेज खोलें?
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	वक्ताओं �
 The voice model wasn't downloaded	आवाज़ मॉडल डाउनलोड नहीं हुआ
 The voice model couldn't be downloaded	आवाज़ मॉडल डाउनलोड नहीं हो सका
 The voice model couldn't be saved	आवाज़ मॉडल सहेजा नहीं जा सका
+the summary model	सारांश मॉडल
+There's no speech in it to sum up.	इसमें सारांश बनाने लायक कोई बोली नहीं है।
+The summary model gave no answer.	सारांश मॉडल ने कोई जवाब नहीं दिया।
+The summary engine is missing. Installing KUDUTEXT again puts it back.	सारांश इंजन नहीं मिला। KUDUTEXT फिर से इंस्टॉल करने पर यह वापस आ जाएगा।
+The summary engine couldn't be started: {0}	सारांश इंजन शुरू नहीं हो सका: {0}
+The summary engine stopped: {0}	सारांश इंजन रुक गया: {0}
+The summary engine took too long to start.	सारांश इंजन को शुरू होने में बहुत समय लगा।
+no reason given	कोई कारण नहीं बताया
+The summary engine said {0}: {1}	सारांश इंजन ने कहा {0}: {1}
+The summary engine's answer couldn't be read.	सारांश इंजन का जवाब पढ़ा नहीं जा सका।
+Summary	सारांश
+A short summary of what was said, made on this PC	जो कहा गया उसका छोटा सारांश, इसी पीसी पर बना
+Writes short summaries	छोटे सारांश लिखता है
+on this PC	इस पीसी पर है
+not downloaded	डाउनलोड नहीं हुआ
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	सारांश मॉडल हटाएँ? इससे {0} जगह खाली होगी, और ज़रूरत पड़ने पर यह फिर से डाउनलोड होगा।
+Summaries	सारांश
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (MIT लाइसेंस) और Qwen3 मॉडल (Apache-2.0 लाइसेंस), पहली बार में डाउनलोड होता है
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	KUDUTEXT केवल आपके कंप्यूटर पर काम करता है। आपके वीडियो और रिकॉर्डिंग इससे बाहर नहीं जाते: इंटरनेट का उपयोग केवल एक बार मॉडल और FFmpeg डाउनलोड करने, और नया संस्करण जाँचने के लिए होता है।
+Summary · {0}	सारांश · {0}
+Copy	कॉपी करें
+Save as…	इस रूप में सहेजें…
+Make the summary	सारांश बनाएँ
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	यह सारांश बनने के बाद टेक्स्ट सुधारा गया। सुधरे टेक्स्ट का सारांश पाने के लिए इसे फिर से बनाएँ।
+Made on this PC. You can change it here before copying or saving it.	इसी पीसी पर बना। कॉपी करने या सहेजने से पहले आप इसे यहाँ बदल सकते हैं।
+The summary model is downloaded once ({0}) when you start.	शुरू करने पर सारांश मॉडल एक बार ({0}) डाउनलोड होगा।
+The summary is being made. Stop it and close?	सारांश बन रहा है। रोककर बंद करें?
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	एक सारांश मॉडल इसी पीसी पर टेक्स्ट पढ़कर छोटा सारांश लिखता है: बात किस बारे में है, मुख्य बातें और करने वाले काम। कुछ भी कहीं नहीं भेजा जाता। इसके लिए लगभग 4 GB खाली मेमोरी चाहिए, और लंबी रिकॉर्डिंग में कुछ मिनट लग सकते हैं।
+Make it again	फिर से बनाएँ
+Getting the summary model, once…	सारांश मॉडल ला रहे हैं, एक बार…
+Getting the summary model, once: {0} of {1}	सारांश मॉडल ला रहे हैं, एक बार: {1} में से {0}
+Starting the summary model…	सारांश मॉडल शुरू हो रहा है…
+Reading the text: part {0} of {1}…	टेक्स्ट पढ़ रहे हैं: {1} में से भाग {0}…
+Writing the summary…	सारांश लिख रहे हैं…
+Stopped. The summary wasn't made.	रोक दिया। सारांश नहीं बना।
+The summary couldn't be made. {0}	सारांश नहीं बन सका। {0}
+Save the summary	सारांश सहेजें
+Text files	टेक्स्ट फ़ाइलें
+The summary couldn't be saved: {0}	सारांश सहेजा नहीं जा सका: {0}

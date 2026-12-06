@@ -98,6 +98,98 @@ namespace Kudutext.Views
             return Finish(savedFolder, savedModels, saved);
         }
 
+        /// <summary>
+        /// Summaries, with the small summary model from the samples folder: a short recording in one go, a long text part
+        /// by part, stopping part way (the engine closes), the summary kept, saved as a text file.
+        /// </summary>
+        private static void Summaries(MainWindow main, Job job)
+        {
+            var model = Path.Combine(_samplesFolder, SummaryModel.Small.FileName);
+            Step("The summary engine and the small summary model are there", () =>
+            {
+                Expect(File.Exists(SummaryEngine.ExePath), "engine\\summary\\llama-server.exe next to the app");
+                Expect(File.Exists(model) && Downloads.Sha256Of(model) == SummaryModel.Small.Sha256, "the small summary model in the samples folder");
+            });
+            if (!File.Exists(SummaryEngine.ExePath) || !File.Exists(model)) return;
+            SummaryModel.Current = SummaryModel.Small;
+            Directory.CreateDirectory(SpeechModels.Folder);
+            File.Copy(model, SummaryModel.Small.PathOf, true);
+            File.WriteAllText(SummaryModel.Small.PathOf + ".ok", SummaryModel.Small.Sha256);
+
+            Step("Sum up a recording", () =>
+            {
+                var w = main.OpenSummary(job, modal: false);
+                Expect(w != null, "the window opens");
+                OffScreen(w);
+                w.Show();
+                Pump();
+                Expect(w.Summary.Length == 0, "no summary yet");
+                Screenshots.One(w, "Summary");
+                var run = w.Make();
+                Wait(() => run.IsCompleted, 600);
+                Note("summary: " + w.Summary.Replace(Environment.NewLine, " | "));
+                Expect(run.Result && w.Summary.Trim().Length > 20, "a summary, got: " + w.Note);
+                Expect(Summarizer.Load(job) == w.Summary, "kept beside the text");
+                Expect(System.Diagnostics.Process.GetProcessesByName("llama-server").Length == 0, "the engine closed afterwards");
+                Screenshots.One(w, "Summary made");
+                var file = Path.Combine(_temp, w.SuggestedName);
+                Expect(w.SaveTo(file) && File.ReadAllText(file).Trim() == w.Summary.Trim(), "saved as \"" + w.SuggestedName + "\"");
+                w.Close();
+                var again = main.OpenSummary(job, modal: false);
+                Expect(again.Summary == Summarizer.Load(job), "shown straight away next time");
+                again.Close();
+            });
+
+            // A long text, made up of the short one many times with the times moved on, so it's read part by part.
+            var lines = Transcript.Load(JobList.TranscriptFile(job)).Segments;
+            var longText = new Transcript { Language = "en" };
+            for (int i = 0; longText.Segments.Count == 0 || Summarizer.Tokens(longText.PlainText) < Summarizer.PartTokens * 2; i++)
+                foreach (var l in lines)
+                    longText.Segments.Add(new Segment { StartMs = l.StartMs + i * 15000, EndMs = l.EndMs + i * 15000, Text = l.Text });
+            var longJob = new Job { File = Path.Combine(_temp, "A long talk.mp3"), State = JobState.Done, Lines = longText.Segments.Count };
+            longText.Save(JobList.TranscriptFile(longJob));
+            Step("Sum up a long text, part by part", () =>
+            {
+                var parts = Summarizer.Parts(Summarizer.Lines(longText), Summarizer.PartTokens).Count;
+                Note(parts + " parts");
+                Expect(parts >= 3, "several parts");
+                var w = new SummaryWindow(main, longJob);
+                OffScreen(w);
+                w.Show();
+                var notes = new List<string>();
+                var run = w.Make();
+                var until = DateTime.UtcNow.AddSeconds(900);
+                while (!run.IsCompleted)
+                {
+                    if (DateTime.UtcNow > until) throw new TimeoutException("timed out after 900 s");
+                    if (w.Note != notes.LastOrDefault()) notes.Add(w.Note);
+                    Pump();
+                    Thread.Sleep(100);
+                }
+                Note(string.Join(" / ", notes.Distinct()));
+                Note("summary: " + w.Summary.Replace(Environment.NewLine, " | "));
+                Expect(run.Result && w.Summary.Trim().Length > 20, "a summary, got: " + w.Note);
+                Expect(notes.Any(n => n.Contains("part 2 of")), "read part by part");
+                w.Close();
+            });
+
+            Step("Stopping a summary part way", () =>
+            {
+                var w = new SummaryWindow(main, longJob);
+                OffScreen(w);
+                w.Show();
+                var run = w.Make();
+                Wait(() => w.Note.Contains("part 1 of"), 120);
+                w.Stop();
+                Wait(() => run.IsCompleted, 60);
+                Expect(!run.Result && w.Note.StartsWith("Stopped"), "stopped, got " + w.Note);
+                Wait(() => System.Diagnostics.Process.GetProcessesByName("llama-server").Length == 0, 20);
+                Expect(Summarizer.Load(longJob) != null, "the summary made before kept");
+                w.SkipClosePrompt = true;
+                w.Close();
+            });
+        }
+
         /// <summary>FFmpeg's download, served by the test server.</summary>
         private static byte[] _ffmpegZip;
         /// <summary>The folder with the sample recordings.</summary>
@@ -403,6 +495,8 @@ namespace Kudutext.Views
                     });
                 }
 
+                Summaries(main, job);
+
                 Step("Stop one", () =>
                 {
                     var tone = Tone("Long tone.wav", 240, 16000, 1);
@@ -443,6 +537,7 @@ namespace Kudutext.Views
                 Show(About.Build(main));
                 var first = main.Jobs.FirstOrDefault(j => j.State == JobState.Done);
                 if (first != null) Show(main.OpenEditor(first, modal: false));
+                if (first != null) Show(main.OpenSummary(first, modal: false));
                 var video = main.Jobs.FirstOrDefault(j => j.State == JobState.Done && Ffmpeg.IsVideo(j.File));
                 if (video != null) Show(main.OpenVideo(video, modal: false));
                 ThemeManager.Apply(ThemeMode.Light);

@@ -299,7 +299,6 @@ Videos	مقاطع الفيديو
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (ترخيص GPL)، يُنزَّل عند أول حاجة إليه
 Third-party	أطراف أخرى
 Third-party notices	إشعارات الأطراف الأخرى
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	يعمل KUDUTEXT على حاسوبك فقط. لا تغادره مقاطع الفيديو والتسجيلات أبدًا: يُستخدم الإنترنت فقط لتنزيل نموذج كلام وFFmpeg مرة واحدة، وللبحث عن إصدار جديد.
 Check for updates	البحث عن تحديثات
 Couldn't find any published version yet.	لم يتم العثور على أي إصدار منشور بعد.
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} متاح. هل تريد فتح صفحة التنزيل؟
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	جارٍ تنزيل نم
 The voice model wasn't downloaded	لم يُنزَّل نموذج الأصوات
 The voice model couldn't be downloaded	تعذّر تنزيل نموذج الأصوات
 The voice model couldn't be saved	تعذّر حفظ نموذج الأصوات
+the summary model	نموذج التلخيص
+There's no speech in it to sum up.	لا يوجد كلام فيه لتلخيصه.
+The summary model gave no answer.	لم يُعطِ نموذج التلخيص أي إجابة.
+The summary engine is missing. Installing KUDUTEXT again puts it back.	محرك التلخيص مفقود. إعادة تثبيت KUDUTEXT تعيده.
+The summary engine couldn't be started: {0}	تعذّر تشغيل محرك التلخيص: {0}
+The summary engine stopped: {0}	توقف محرك التلخيص: {0}
+The summary engine took too long to start.	استغرق محرك التلخيص وقتًا طويلًا ليبدأ.
+no reason given	لم يُذكر سبب
+The summary engine said {0}: {1}	قال محرك التلخيص {0}: {1}
+The summary engine's answer couldn't be read.	تعذّرت قراءة إجابة محرك التلخيص.
+Summary	الملخص
+A short summary of what was said, made on this PC	ملخص قصير لما قيل، يُصنع على هذا الجهاز
+Writes short summaries	يكتب ملخصات قصيرة
+on this PC	على هذا الجهاز
+not downloaded	غير منزَّل
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	إزالة نموذج التلخيص؟ سيوفّر {0}، ويُنزَّل مرة أخرى عند الحاجة.
+Summaries	الملخصات
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (ترخيص MIT) مع نموذج Qwen3 (ترخيص Apache-2.0)، يُنزَّل في المرة الأولى
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	يعمل KUDUTEXT على حاسوبك فقط. لا تغادره مقاطع الفيديو والتسجيلات أبدًا: يُستخدم الإنترنت فقط لتنزيل النماذج وFFmpeg مرة واحدة، وللبحث عن إصدار جديد.
+Summary · {0}	الملخص · {0}
+Copy	نسخ
+Save as…	حفظ باسم…
+Make the summary	اصنع الملخص
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	صُحّح النص بعد صنع هذا الملخص. اصنعه مرة أخرى لتلخيص النص المصحّح.
+Made on this PC. You can change it here before copying or saving it.	صُنع على هذا الجهاز. يمكنك تغييره هنا قبل نسخه أو حفظه.
+The summary model is downloaded once ({0}) when you start.	يُنزَّل نموذج التلخيص مرة واحدة ({0}) عند البدء.
+The summary is being made. Stop it and close?	يجري صنع الملخص. هل تريد إيقافه والإغلاق؟
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	يقرأ نموذج تلخيص النص على هذا الجهاز ويكتب ملخصًا قصيرًا: عمّ يتحدث، والنقاط الرئيسية، وما يجب فعله. لا يُرسل أي شيء إلى أي مكان. يحتاج إلى نحو 4 غيغابايت من الذاكرة الفارغة، وقد يستغرق التسجيل الطويل عدة دقائق.
+Make it again	اصنعه مرة أخرى
+Getting the summary model, once…	جارٍ جلب نموذج التلخيص، مرة واحدة…
+Getting the summary model, once: {0} of {1}	جارٍ جلب نموذج التلخيص، مرة واحدة: {0} من {1}
+Starting the summary model…	جارٍ تشغيل نموذج التلخيص…
+Reading the text: part {0} of {1}…	قراءة النص: الجزء {0} من {1}…
+Writing the summary…	جارٍ كتابة الملخص…
+Stopped. The summary wasn't made.	توقف. لم يُصنع الملخص.
+The summary couldn't be made. {0}	تعذّر صنع الملخص. {0}
+Save the summary	حفظ الملخص
+Text files	ملفات نصية
+The summary couldn't be saved: {0}	تعذّر حفظ الملخص: {0}

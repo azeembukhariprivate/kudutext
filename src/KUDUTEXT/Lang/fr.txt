@@ -299,7 +299,6 @@ Videos	Vidéos
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (licence GPL), téléchargé la première fois qu'il sert
 Third-party	Tiers
 Third-party notices	Mentions des tiers
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT fonctionne uniquement sur votre ordinateur. Vos vidéos et enregistrements ne le quittent jamais : internet ne sert qu'à télécharger une fois un modèle vocal et FFmpeg, et à rechercher une nouvelle version.
 Check for updates	Rechercher des mises à jour
 Couldn't find any published version yet.	Aucune version publiée trouvée pour l'instant.
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} est disponible. Ouvrir la page de téléchargement ?
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	Téléchargement du mod�
 The voice model wasn't downloaded	Le modèle de voix n'a pas été téléchargé
 The voice model couldn't be downloaded	Le modèle de voix n'a pas pu être téléchargé
 The voice model couldn't be saved	Le modèle de voix n'a pas pu être enregistré
+the summary model	le modèle de résumé
+There's no speech in it to sum up.	Il n'y a pas de paroles à résumer.
+The summary model gave no answer.	Le modèle de résumé n'a donné aucune réponse.
+The summary engine is missing. Installing KUDUTEXT again puts it back.	Le moteur de résumé est manquant. Réinstaller KUDUTEXT le remet en place.
+The summary engine couldn't be started: {0}	Le moteur de résumé n'a pas pu démarrer : {0}
+The summary engine stopped: {0}	Le moteur de résumé s'est arrêté : {0}
+The summary engine took too long to start.	Le moteur de résumé a mis trop de temps à démarrer.
+no reason given	aucune raison donnée
+The summary engine said {0}: {1}	Le moteur de résumé a répondu {0} : {1}
+The summary engine's answer couldn't be read.	La réponse du moteur de résumé n'a pas pu être lue.
+Summary	Résumé
+A short summary of what was said, made on this PC	Un court résumé de ce qui a été dit, fait sur ce PC
+Writes short summaries	Écrit de courts résumés
+on this PC	sur ce PC
+not downloaded	non téléchargé
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	Retirer le modèle de résumé ? Cela libère {0}, et il sera retéléchargé si besoin.
+Summaries	Résumés
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (licence MIT) avec le modèle Qwen3 (licence Apache-2.0), téléchargé la première fois
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	KUDUTEXT fonctionne uniquement sur votre ordinateur. Vos vidéos et enregistrements ne le quittent jamais : internet ne sert qu'à télécharger une fois les modèles et FFmpeg, et à rechercher une nouvelle version.
+Summary · {0}	Résumé · {0}
+Copy	Copier
+Save as…	Enregistrer sous…
+Make the summary	Faire le résumé
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	Le texte a été corrigé après ce résumé. Refaites-le pour résumer le texte corrigé.
+Made on this PC. You can change it here before copying or saving it.	Fait sur ce PC. Vous pouvez le modifier ici avant de le copier ou de l'enregistrer.
+The summary model is downloaded once ({0}) when you start.	Le modèle de résumé est téléchargé une fois ({0}) au démarrage.
+The summary is being made. Stop it and close?	Le résumé est en cours. L'arrêter et fermer ?
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	Un modèle de résumé lit le texte sur ce PC et écrit un court résumé : de quoi il s'agit, les points principaux et ce qu'il reste à faire. Rien n'est envoyé nulle part. Il lui faut environ 4 Go de mémoire libre, et un long enregistrement peut prendre plusieurs minutes.
+Make it again	Le refaire
+Getting the summary model, once…	Récupération du modèle de résumé, une seule fois…
+Getting the summary model, once: {0} of {1}	Récupération du modèle de résumé, une seule fois : {0} sur {1}
+Starting the summary model…	Démarrage du modèle de résumé…
+Reading the text: part {0} of {1}…	Lecture du texte : partie {0} sur {1}…
+Writing the summary…	Écriture du résumé…
+Stopped. The summary wasn't made.	Arrêté. Le résumé n'a pas été fait.
+The summary couldn't be made. {0}	Le résumé n'a pas pu être fait. {0}
+Save the summary	Enregistrer le résumé
+Text files	Fichiers texte
+The summary couldn't be saved: {0}	Le résumé n'a pas pu être enregistré : {0}

@@ -465,6 +465,15 @@ namespace Kudutext.Views
             return window;
         }
 
+        /// <summary>Opens the window with a finished file's summary (or to make one).</summary>
+        internal SummaryWindow OpenSummary(Job job, bool modal = true)
+        {
+            if (job.State != JobState.Done || !File.Exists(JobList.TranscriptFile(job))) return null;
+            var window = new SummaryWindow(this, job);
+            if (modal) window.ShowDialog();
+            return window;
+        }
+
         /// <summary>Stops the file being done.</summary>
         internal void StopOne(Job job)
         {
@@ -720,6 +729,8 @@ namespace Kudutext.Views
         private readonly Button _check;
         /// <summary>Opens Put subtitles into the video.</summary>
         private readonly Button _video;
+        /// <summary>Opens the summary.</summary>
+        private readonly Button _summary;
         /// <summary>Does it again.</summary>
         private readonly Button _retry;
         /// <summary>Stops it.</summary>
@@ -736,6 +747,8 @@ namespace Kudutext.Views
             _check.ToolTip = "Read through the text, correct it and save again";
             _video = Ui.Small(Ui.Button("Into video", "IconImport", "SecondaryButton", (s, e) => _owner.OpenVideo(_job))).Margin(6, 0, 0, 0);
             _video.ToolTip = "Put the subtitles into the video";
+            _summary = Ui.Small(Ui.Button("Summary", "IconList", "SecondaryButton", (s, e) => _owner.OpenSummary(_job))).Margin(6, 0, 0, 0);
+            _summary.ToolTip = "A short summary of what was said, made on this PC";
             _show = Ui.Small(Ui.Button("Show files", "IconFolder", "SecondaryButton", (s, e) => ShowFiles())).Margin(6, 0, 0, 0);
             _retry = Ui.Small(Ui.Button("Try again", "IconRefresh", "SecondaryButton", (s, e) => _owner.Retry(_job)));
             _stop = Ui.Small(Ui.Button("Stop", "IconStop", "SecondaryButton", (s, e) => _owner.StopOne(_job)));
@@ -749,7 +762,7 @@ namespace Kudutext.Views
             grid.Children.Add(text.At(0, 1));
             grid.Children.Add(_bar.At(0, 2));
             grid.Children.Add(_chip.At(0, 3));
-            var actions = Ui.Row(_check, _video, _show, _retry, _stop, _remove.Margin(6, 0, 0, 0));
+            var actions = Ui.Row(_check, _summary, _video, _show, _retry, _stop, _remove.Margin(6, 0, 0, 0));
             actions.Margin = new Thickness(14, 0, 0, 0);
             grid.Children.Add(actions.At(0, 4));
             Element = new Border { Child = grid, Padding = new Thickness(16, 10, 10, 10), BorderThickness = new Thickness(0, 0, 0, 1) }.Res(Border.BorderBrushProperty, "BorderBrush");
@@ -807,6 +820,7 @@ namespace Kudutext.Views
             }
             _show.Visibility = _job.State == JobState.Done && (_job.Outputs?.Count ?? 0) > 0 ? Visibility.Visible : Visibility.Collapsed;
             _check.Visibility = _job.State == JobState.Done && File.Exists(JobList.TranscriptFile(_job)) ? Visibility.Visible : Visibility.Collapsed;
+            _summary.Visibility = _check.Visibility == Visibility.Visible && _job.Lines > 0 ? Visibility.Visible : Visibility.Collapsed;
             _video.Visibility = _check.Visibility == Visibility.Visible && _job.Lines > 0 && Ffmpeg.IsVideo(_job.File) ? Visibility.Visible : Visibility.Collapsed;
             _retry.Visibility = _job.State == JobState.Failed || _job.State == JobState.Cancelled ? Visibility.Visible : Visibility.Collapsed;
             _stop.Visibility = _job.State == JobState.Working ? Visibility.Visible : Visibility.Collapsed;

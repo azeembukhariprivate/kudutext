@@ -176,6 +176,25 @@ namespace Kudutext.Views
                     }).At(0, 2));
                 _models.Children.Add(row.Margin(0, 3, 0, 3));
             }
+
+            // The model that writes summaries.
+            var summary = SummaryModel.Current;
+            var hasSummary = summary.IsReady;
+            var line = Ui.Columns(Ui.Px(70), Ui.Star(), Ui.Auto);
+            line.Children.Add(Ui.Text("Summary", 13, bold: true).At(0, 0));
+            line.Children.Add(Ui.Subtle(Lang.T("Writes short summaries") + " · " + Format.Size(summary.Size) + " · " + Lang.T(hasSummary ? "on this PC" : "not downloaded"), 12.5, false).At(0, 1));
+            if (hasSummary)
+                line.Children.Add(Ui.Link("Remove", (s, e) =>
+                {
+                    if (!Dialogs.Confirm(this, Lang.T("Remove the summary model? It frees {0}, and is downloaded again if it's needed.", Format.Size(summary.Size)))) return;
+                    try { summary.Remove(); }
+                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                    {
+                        Dialogs.Error(this, "It couldn't be removed now (it may be in use). Try again when nothing is being done.");
+                    }
+                    RefreshModels();
+                }).At(0, 2));
+            _models.Children.Add(line.Margin(0, 3, 0, 3));
         }
     }
 
@@ -207,11 +226,12 @@ namespace Kudutext.Views
             Row("Speech models", Ui.Text("Whisper models by OpenAI (MIT licence), downloaded from Hugging Face the first time", 12.5, wrap: true));
             Row("Reading sound", Ui.Text("NAudio (MIT licence) and Windows' own Media Foundation", 12.5, wrap: true));
             Row("Videos", Ui.Text("FFmpeg (GPL licence), downloaded the first time it's needed", 12.5, wrap: true));
+            Row("Summaries", Ui.Text("llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time", 12.5, wrap: true));
             Row("Third-party", Ui.Link("Third-party notices", (s, e) => OpenLocal("THIRD-PARTY-NOTICES.txt")));
             rows.Children.Add(Ui.Divider());
 
             var content = Ui.Column(header, rows,
-                Ui.Subtle("KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.", 11.5)
+                Ui.Subtle("KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.", 11.5)
                     .Margin(0, 14, 0, 0));
 
             Window window = null;

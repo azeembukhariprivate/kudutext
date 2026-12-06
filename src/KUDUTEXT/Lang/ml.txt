@@ -299,7 +299,6 @@ Videos	വീഡിയോകൾ
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (GPL ലൈസൻസ്), ആദ്യം വേണ്ടിവരുമ്പോൾ ഡൗൺലോഡ് ചെയ്യുന്നു
 Third-party	മറ്റുള്ളവരുടേത്
 Third-party notices	മറ്റുള്ളവരുടെ ഭാഗങ്ങളുടെ അറിയിപ്പുകൾ
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ മാത്രം പ്രവർത്തിക്കുന്നു. നിങ്ങളുടെ വീഡിയോകളും റെക്കോർഡിങ്ങുകളും അത് വിട്ടുപോകില്ല: ഒരു സംസാര മോഡലും FFmpeg-ഉം ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്യാനും പുതിയ പതിപ്പുണ്ടോ എന്ന് നോക്കാനും മാത്രമാണ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നത്.
 Check for updates	അപ്ഡേറ്റുകൾ പരിശോധിക്കുക
 Couldn't find any published version yet.	പ്രസിദ്ധീകരിച്ച പതിപ്പൊന്നും ഇതുവരെ കണ്ടെത്തിയില്ല.
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} ലഭ്യമാണ്. ഡൗൺലോഡ് പേജ് തുറക്കണോ?
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	സംസാരിക്
 The voice model wasn't downloaded	ശബ്ദ മോഡൽ ഡൗൺലോഡ് ചെയ്തില്ല
 The voice model couldn't be downloaded	ശബ്ദ മോഡൽ ഡൗൺലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല
 The voice model couldn't be saved	ശബ്ദ മോഡൽ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല
+the summary model	സംഗ്രഹ മോഡൽ
+There's no speech in it to sum up.	ചുരുക്കാൻ ഇതിൽ സംസാരമൊന്നുമില്ല.
+The summary model gave no answer.	സംഗ്രഹ മോഡൽ മറുപടിയൊന്നും തന്നില്ല.
+The summary engine is missing. Installing KUDUTEXT again puts it back.	സംഗ്രഹ എഞ്ചിൻ കാണാനില്ല. KUDUTEXT വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്താൽ അത് തിരികെ വരും.
+The summary engine couldn't be started: {0}	സംഗ്രഹ എഞ്ചിൻ തുടങ്ങാനായില്ല: {0}
+The summary engine stopped: {0}	സംഗ്രഹ എഞ്ചിൻ നിന്നുപോയി: {0}
+The summary engine took too long to start.	സംഗ്രഹ എഞ്ചിൻ തുടങ്ങാൻ വളരെ സമയമെടുത്തു.
+no reason given	കാരണമൊന്നും പറഞ്ഞില്ല
+The summary engine said {0}: {1}	സംഗ്രഹ എഞ്ചിൻ പറഞ്ഞത് {0}: {1}
+The summary engine's answer couldn't be read.	സംഗ്രഹ എഞ്ചിന്റെ മറുപടി വായിക്കാനായില്ല.
+Summary	സംഗ്രഹം
+A short summary of what was said, made on this PC	പറഞ്ഞതിന്റെ ഒരു ചെറിയ സംഗ്രഹം, ഈ പിസിയിൽ തന്നെ ഉണ്ടാക്കിയത്
+Writes short summaries	ചെറിയ സംഗ്രഹങ്ങൾ എഴുതുന്നു
+on this PC	ഈ പിസിയിലുണ്ട്
+not downloaded	ഡൗൺലോഡ് ചെയ്തിട്ടില്ല
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	സംഗ്രഹ മോഡൽ നീക്കം ചെയ്യണോ? ഇത് {0} സ്ഥലം ഒഴിവാക്കും; വേണ്ടിവന്നാൽ വീണ്ടും ഡൗൺലോഡ് ചെയ്യും.
+Summaries	സംഗ്രഹങ്ങൾ
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (MIT ലൈസൻസ്), Qwen3 മോഡലിനൊപ്പം (Apache-2.0 ലൈസൻസ്), ആദ്യ തവണ ഡൗൺലോഡ് ചെയ്യുന്നു
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	KUDUTEXT നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ മാത്രം പ്രവർത്തിക്കുന്നു. നിങ്ങളുടെ വീഡിയോകളും റെക്കോർഡിങ്ങുകളും അത് വിട്ടുപോകില്ല: മോഡലുകളും FFmpeg-ഉം ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്യാനും പുതിയ പതിപ്പുണ്ടോ എന്ന് നോക്കാനും മാത്രമാണ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നത്.
+Summary · {0}	സംഗ്രഹം · {0}
+Copy	പകർത്തുക
+Save as…	ഇങ്ങനെ സേവ് ചെയ്യുക…
+Make the summary	സംഗ്രഹം ഉണ്ടാക്കുക
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	ഈ സംഗ്രഹം ഉണ്ടാക്കിയ ശേഷം ടെക്സ്റ്റ് തിരുത്തി. തിരുത്തിയ ടെക്സ്റ്റ് ചുരുക്കാൻ വീണ്ടും ഉണ്ടാക്കുക.
+Made on this PC. You can change it here before copying or saving it.	ഈ പിസിയിൽ ഉണ്ടാക്കിയത്. പകർത്തുകയോ സേവ് ചെയ്യുകയോ ചെയ്യുന്നതിന് മുമ്പ് ഇവിടെ മാറ്റം വരുത്താം.
+The summary model is downloaded once ({0}) when you start.	തുടങ്ങുമ്പോൾ സംഗ്രഹ മോഡൽ ഒരിക്കൽ ({0}) ഡൗൺലോഡ് ചെയ്യും.
+The summary is being made. Stop it and close?	സംഗ്രഹം ഉണ്ടാക്കിക്കൊണ്ടിരിക്കുന്നു. നിർത്തി അടയ്ക്കണോ?
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	ഒരു സംഗ്രഹ മോഡൽ ഈ പിസിയിൽ തന്നെ ടെക്സ്റ്റ് വായിച്ച് ഒരു ചെറിയ സംഗ്രഹം എഴുതുന്നു: എന്തിനെക്കുറിച്ചാണ്, പ്രധാന കാര്യങ്ങൾ, ചെയ്യാനുള്ളവ. ഒന്നും എവിടേക്കും അയയ്ക്കില്ല. ഇതിന് ഏകദേശം 4 GB ഒഴിവുള്ള മെമ്മറി വേണം; നീണ്ട റെക്കോർഡിങ്ങിന് കുറച്ച് മിനിറ്റുകൾ എടുത്തേക്കാം.
+Make it again	വീണ്ടും ഉണ്ടാക്കുക
+Getting the summary model, once…	സംഗ്രഹ മോഡൽ എടുക്കുന്നു, ഒരിക്കൽ മാത്രം…
+Getting the summary model, once: {0} of {1}	സംഗ്രഹ മോഡൽ എടുക്കുന്നു, ഒരിക്കൽ മാത്രം: {1}-ൽ {0}
+Starting the summary model…	സംഗ്രഹ മോഡൽ തുടങ്ങുന്നു…
+Reading the text: part {0} of {1}…	ടെക്സ്റ്റ് വായിക്കുന്നു: {1}-ൽ {0}-ാം ഭാഗം…
+Writing the summary…	സംഗ്രഹം എഴുതുന്നു…
+Stopped. The summary wasn't made.	നിർത്തി. സംഗ്രഹം ഉണ്ടാക്കിയില്ല.
+The summary couldn't be made. {0}	സംഗ്രഹം ഉണ്ടാക്കാനായില്ല. {0}
+Save the summary	സംഗ്രഹം സേവ് ചെയ്യുക
+Text files	ടെക്സ്റ്റ് ഫയലുകൾ
+The summary couldn't be saved: {0}	സംഗ്രഹം സേവ് ചെയ്യാനായില്ല: {0}

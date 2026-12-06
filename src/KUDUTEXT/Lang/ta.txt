@@ -299,7 +299,6 @@ Videos	வீடியோக்கள்
 FFmpeg (GPL licence), downloaded the first time it's needed	FFmpeg (GPL உரிமம்), முதல் முறை தேவைப்படும்போது பதிவிறக்கப்படும்
 Third-party	மூன்றாம் தரப்பு
 Third-party notices	மூன்றாம் தரப்பு அறிவிப்புகள்
-KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download a speech model and FFmpeg once, and to check for a new version.	KUDUTEXT உங்கள் கணினியில் மட்டுமே வேலை செய்யும். உங்கள் வீடியோக்களும் பதிவுகளும் அதை விட்டு ஒருபோதும் வெளியேறாது: பேச்சு மாதிரியையும் FFmpeg-ஐயும் ஒருமுறை பதிவிறக்கவும், புதிய பதிப்பைச் சரிபார்க்கவும் மட்டுமே இணையம் பயன்படுத்தப்படும்.
 Check for updates	புதுப்பிப்புகளைச் சரிபார்
 Couldn't find any published version yet.	இன்னும் வெளியிடப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை.
 KUDUTEXT {0} is available. Open the download page?	KUDUTEXT {0} கிடைக்கிறது. பதிவிறக்கப் பக்கத்தைத் திறக்கவா?
@@ -357,3 +356,42 @@ Getting the voice model that tells speakers apart ({0})	பேச்சாளர
 The voice model wasn't downloaded	குரல் மாதிரி பதிவிறக்கப்படவில்லை
 The voice model couldn't be downloaded	குரல் மாதிரியைப் பதிவிறக்க முடியவில்லை
 The voice model couldn't be saved	குரல் மாதிரியைச் சேமிக்க முடியவில்லை
+the summary model	சுருக்க மாதிரி
+There's no speech in it to sum up.	இதில் சுருக்குவதற்குப் பேச்சு எதுவும் இல்லை.
+The summary model gave no answer.	சுருக்க மாதிரி எந்தப் பதிலும் தரவில்லை.
+The summary engine is missing. Installing KUDUTEXT again puts it back.	சுருக்க இயந்திரம் காணவில்லை. KUDUTEXT-ஐ மீண்டும் நிறுவினால் அது திரும்ப வரும்.
+The summary engine couldn't be started: {0}	சுருக்க இயந்திரத்தைத் தொடங்க முடியவில்லை: {0}
+The summary engine stopped: {0}	சுருக்க இயந்திரம் நின்றுவிட்டது: {0}
+The summary engine took too long to start.	சுருக்க இயந்திரம் தொடங்க அதிக நேரம் எடுத்தது.
+no reason given	காரணம் சொல்லப்படவில்லை
+The summary engine said {0}: {1}	சுருக்க இயந்திரம் சொன்னது {0}: {1}
+The summary engine's answer couldn't be read.	சுருக்க இயந்திரத்தின் பதிலைப் படிக்க முடியவில்லை.
+Summary	சுருக்கம்
+A short summary of what was said, made on this PC	சொல்லப்பட்டதன் சிறு சுருக்கம், இந்தக் கணினியிலேயே உருவாக்கப்பட்டது
+Writes short summaries	சிறு சுருக்கங்களை எழுதும்
+on this PC	இந்தக் கணினியில் உள்ளது
+not downloaded	பதிவிறக்கப்படவில்லை
+Remove the summary model? It frees {0}, and is downloaded again if it's needed.	சுருக்க மாதிரியை நீக்கவா? இது {0} இடத்தை விடுவிக்கும், தேவைப்பட்டால் மீண்டும் பதிவிறக்கப்படும்.
+Summaries	சுருக்கங்கள்
+llama.cpp (MIT licence) with the Qwen3 model (Apache-2.0 licence), downloaded the first time	llama.cpp (MIT உரிமம்) உடன் Qwen3 மாதிரி (Apache-2.0 உரிமம்), முதல் முறை பதிவிறக்கப்படும்
+KUDUTEXT works on your computer only. Your videos and recordings never leave it: the internet is used only to download the models and FFmpeg once, and to check for a new version.	KUDUTEXT உங்கள் கணினியில் மட்டுமே வேலை செய்யும். உங்கள் வீடியோக்களும் பதிவுகளும் அதை விட்டு ஒருபோதும் வெளியேறாது: மாதிரிகளையும் FFmpeg-ஐயும் ஒருமுறை பதிவிறக்கவும், புதிய பதிப்பைச் சரிபார்க்கவும் மட்டுமே இணையம் பயன்படுத்தப்படும்.
+Summary · {0}	சுருக்கம் · {0}
+Copy	நகலெடு
+Save as…	இவ்வாறு சேமி…
+Make the summary	சுருக்கத்தை உருவாக்கு
+The text was corrected after this summary was made. Make it again to sum up the corrected text.	இந்தச் சுருக்கம் உருவான பிறகு உரை திருத்தப்பட்டது. திருத்திய உரையைச் சுருக்க மீண்டும் உருவாக்கவும்.
+Made on this PC. You can change it here before copying or saving it.	இந்தக் கணினியில் உருவாக்கப்பட்டது. நகலெடுக்கும் அல்லது சேமிக்கும் முன் இங்கே மாற்றலாம்.
+The summary model is downloaded once ({0}) when you start.	தொடங்கும்போது சுருக்க மாதிரி ஒருமுறை ({0}) பதிவிறக்கப்படும்.
+The summary is being made. Stop it and close?	சுருக்கம் உருவாகிக்கொண்டிருக்கிறது. நிறுத்தி மூடவா?
+A summary model reads the text on this PC and writes a short summary: what it's about, the main points and anything to do. Nothing is sent anywhere. It needs about 4 GB of free memory, and a long recording can take several minutes.	ஒரு சுருக்க மாதிரி இந்தக் கணினியிலேயே உரையைப் படித்து ஒரு சிறு சுருக்கத்தை எழுதும்: எதைப் பற்றியது, முக்கியக் கருத்துகள், செய்ய வேண்டியவை. எதுவும் எங்கும் அனுப்பப்படாது. இதற்கு சுமார் 4 GB காலி நினைவகம் தேவை; நீண்ட பதிவுக்குச் சில நிமிடங்கள் ஆகலாம்.
+Make it again	மீண்டும் உருவாக்கு
+Getting the summary model, once…	சுருக்க மாதிரியைப் பெறுகிறது, ஒருமுறை மட்டும்…
+Getting the summary model, once: {0} of {1}	சுருக்க மாதிரியைப் பெறுகிறது, ஒருமுறை மட்டும்: {1}-இல் {0}
+Starting the summary model…	சுருக்க மாதிரி தொடங்குகிறது…
+Reading the text: part {0} of {1}…	உரையைப் படிக்கிறது: {1}-இல் பகுதி {0}…
+Writing the summary…	சுருக்கத்தை எழுதுகிறது…
+Stopped. The summary wasn't made.	நிறுத்தப்பட்டது. சுருக்கம் உருவாக்கப்படவில்லை.
+The summary couldn't be made. {0}	சுருக்கத்தை உருவாக்க முடியவில்லை. {0}
+Save the summary	சுருக்கத்தைச் சேமி
+Text files	உரைக் கோப்புகள்
+The summary couldn't be saved: {0}	சுருக்கத்தைச் சேமிக்க முடியவில்லை: {0}
