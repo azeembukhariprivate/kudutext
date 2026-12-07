@@ -95,7 +95,8 @@ Versions below 1.0 were built and tested by CI but never released.
   English (the files carry "lang.py: only Lang.T texts"). The self-test uses Qwen3-0.6B Q8_0.
 - Who is speaking (1.2): `Core/Speakers.cs`: `Fbank` (Kaldi's 80 bands every 10 ms, Hamming window, each band less its
   average; checked against a numpy version in the tests), `OnnxVoicePrints` (WeSpeaker ResNet34 via ONNX Runtime, 256
-  numbers per line, `VoiceModel` in `SpeechModels.cs`: from sherpa-onnx's GitHub releases, SHA-256 checked), and
+  numbers per line, `VoiceModel` in `SpeechModels.cs`: from sherpa-onnx's GitHub releases, SHA-256 checked; a copy downloaded before
+  its maker added a note to the file in December 2026 still counts, `EarlierSha256`), and
   `Speakers.Assign` (the middle of each line, at most 10 s; lines under 0.6 s take the nearest line's speaker; grouped by
   average likeness, `SameVoice` 0.25, or into the number asked for; numbered in the order they first speak). `Runner`
   does it after listening (`Job.FindSpeakers`, `SpeakerCount`) and keeps the text if it fails. The transcript keeps

@@ -57,6 +57,34 @@ namespace Kudutext.Tests
         /// <summary>A made-up voice print.</summary>
         private static float[] Prints(params float[] v) => Speakers.Normalise(v);
 
+        /// <summary>
+        /// The voice model counts as ready when downloaded and checked, also a copy downloaded before its maker added a
+        /// note to it (the earlier checksum), and not when the checksum noted is anything else.
+        /// </summary>
+        private static void TestVoiceModelReady()
+        {
+            var keep = SpeechModels.Folder;
+            SpeechModels.Folder = Path.Combine(_root, "voice-ready");
+            try
+            {
+                Directory.CreateDirectory(SpeechModels.Folder);
+                Check(!VoiceModel.IsReady, "not ready before it's there");
+                File.WriteAllText(VoiceModel.PathOf, "model");
+                Check(!VoiceModel.IsReady, "not ready before it was checked");
+                File.WriteAllText(VoiceModel.PathOf + ".ok", VoiceModel.Sha256);
+                Check(VoiceModel.IsReady, "ready: the copy published now");
+                File.WriteAllText(VoiceModel.PathOf + ".ok", VoiceModel.EarlierSha256 + "\r\n");
+                Check(VoiceModel.IsReady, "ready: a copy downloaded earlier");
+                File.WriteAllText(VoiceModel.PathOf + ".ok", new string('0', 64));
+                Check(!VoiceModel.IsReady, "not ready: another checksum");
+                Check(VoiceModel.Sha256 != VoiceModel.EarlierSha256 && VoiceModel.Size == 26530589, "the copy published now");
+            }
+            finally
+            {
+                SpeechModels.Folder = keep;
+            }
+        }
+
         /// <summary>Grouping voice prints: three voices found, or as many as asked for.</summary>
         private static void TestGroupVoices()
         {

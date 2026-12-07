@@ -104,15 +104,28 @@ namespace Kudutext.Core
         /// <summary>Where it's downloaded from: the sherpa-onnx project's releases on GitHub.</summary>
         public const string Url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/" + FileName;
         /// <summary>Its size in bytes.</summary>
-        public const long Size = 26530550;
+        public const long Size = 26530589;
         /// <summary>Its SHA-256 checksum (it's kept only when it matches).</summary>
-        public const string Sha256 = "e9848563da86f263117134dfd7ad63c92355b37de492b55e325400c9d9c39012";
+        public const string Sha256 = "ce2c5db3fb2c438f1d58de35577c951bc27ea0d41ef74968de4a480a1a59e39b";
+        /// <summary>
+        /// The checksum of the copy published until December 2026: the same model, byte for byte, without the note
+        /// ("feature_normalize_type: global-mean") added at its end since. A copy downloaded then is still used.
+        /// </summary>
+        public const string EarlierSha256 = "e9848563da86f263117134dfd7ad63c92355b37de492b55e325400c9d9c39012";
 
         /// <summary>Where it's kept on this PC.</summary>
         public static string PathOf => System.IO.Path.Combine(SpeechModels.Folder, FileName);
 
         /// <summary>True when it's downloaded and was checked.</summary>
-        public static bool IsReady => File.Exists(PathOf) && File.Exists(PathOf + ".ok") && File.ReadAllText(PathOf + ".ok").Trim() == Sha256;
+        public static bool IsReady
+        {
+            get
+            {
+                if (!File.Exists(PathOf) || !File.Exists(PathOf + ".ok")) return false;
+                var sum = File.ReadAllText(PathOf + ".ok").Trim();
+                return sum == Sha256 || sum == EarlierSha256;
+            }
+        }
 
         /// <summary>Downloads the voice model (carrying on after a drop), checks it, and keeps it.</summary>
         public static async Task Download(HttpClient http, Action<long, long> progress, CancellationToken cancel, string url = null)
