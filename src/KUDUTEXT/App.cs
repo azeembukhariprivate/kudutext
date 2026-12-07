@@ -13,14 +13,34 @@ namespace Kudutext
 {
     public static class Program
     {
+        /// <summary>The runner the commands for scripts use: Windows' readers, the engine next to the app, the voice model.</summary>
+        public static Runner ScriptRunner() => new Runner
+        {
+            Decode = AudioReader.Convert,
+            Transcribe = (model, audio, language, translate, progress, cancel) => Whisper.Run(MainWindow.EnginePath, model, audio, language, translate, progress, cancel),
+            FindSpeakers = (t, samples, count, progress, cancel) =>
+            {
+                using (var voices = new OnnxVoicePrints(VoiceModel.PathOf)) Speakers.Assign(t, samples, voices, count, progress, cancel);
+            }
+        };
+
         /// <summary>
         /// KUDUTEXT.exe                          open
         /// KUDUTEXT.exe file...                  open and add these videos or recordings to the list
+        /// KUDUTEXT.exe --transcribe file...     commands for scripts, no window (--help lists them)
         /// KUDUTEXT.exe --self-test --model ggml-tiny.bin --samples folder-with-jfk.mp3 --ffmpeg ffmpeg-essentials.zip   automated checks for the build
         /// </summary>
         [STAThread]
         public static int Main(string[] args)
         {
+            // Commands for scripts: no window, and not stopped by an open KUDUTEXT (Core/Commands.cs; --help lists them).
+            if (Commands.IsScript(args))
+            {
+                Whisper.SafePath = AudioReader.ShortPath;
+                Commands.MakeRunner = ScriptRunner;
+                return Commands.Run(args);
+            }
+
             var app = new App();
             if (args.Any(a => string.Equals(a, "--self-test", StringComparison.OrdinalIgnoreCase)))
             {

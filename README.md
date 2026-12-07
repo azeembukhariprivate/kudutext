@@ -30,6 +30,7 @@
 - **A short summary**: once a file is done, *Summary* writes what it's about, the main points and anything to do, on your PC: nothing is sent anywhere. Long recordings are read part by part. Copy it, change it or save it as a text file; it's kept for next time. The summary model (2.5 GB, Qwen3) is downloaded once, the first time, and needs about 4 GB of free memory.
 - **Subtitles into the video**: add them as a subtitle track players can turn on and off (quick, the picture isn't changed), or write them into the picture so they always show, on any player, phone or website (small, normal or large words). The new video is saved beside the original. This uses FFmpeg, a free video tool downloaded once (110 MB), the first time.
 - **Never replaces your files**: if a `talk.srt` that KUDUTEXT didn't make is already there, the new one is saved as `talk (2).srt`.
+- **For scripts**: `kudutext --transcribe` turns videos and recordings into subtitles and text from a batch file, PowerShell or a scheduled task, without opening a window (see below).
 - **In your language**: English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUTEXT starts in the same language as Windows when it has it; choose another in Settings. (This is the language of KUDUTEXT itself; the speech it listens to can be any of its 100 languages.)
 - Light and dark themes, following Windows.
 
@@ -43,6 +44,27 @@
 Requires 64-bit Windows 10 or 11. The speech models need some space: Fast 141 MB, Good 465 MB, Best 1.4 GB.
 
 You can also start it from a command line with files to add: `KUDUTEXT.exe talk.mp4 interview.mp3`.
+
+## Command line, for scripts
+
+`KUDUTEXT.com`, next to `KUDUTEXT.exe`, runs commands without opening a window, prints how it went and ends with an
+exit code, so it works in batch files, PowerShell scripts and scheduled tasks. In a console, typing `kudutext` in its
+folder finds it first (installed: `"%LOCALAPPDATA%\Programs\KUDUTEXT\kudutext"`). Everything still happens on your PC.
+
+```
+kudutext --transcribe talk.mp4                                   talk.srt and talk.txt next to it
+kudutext --transcribe a.mp3 b.mp3 --as srt,vtt,txt --to D:\Subs  two files, every kind, in a folder
+kudutext --transcribe lecture.mkv --model best --language ml     the most accurate model, Malayalam speech
+kudutext --transcribe meeting.m4a --speakers 3                   say who speaks each line (three people)
+kudutext --transcribe film.mp4 --translate                       the text in English, whatever is spoken
+kudutext --languages                                             the languages and their codes
+kudutext --help                                                  every option
+```
+
+Files are done one after another. A speech model (or the voice model) that isn't there yet is downloaded the first
+time, as in the window, and a file already there is never replaced: a new name is used. The exit code is 0 when every
+file was done, 1 when some couldn't be, 2 when the command line was wrong and 3 when none could be done. What it prints
+is in English, whatever language KUDUTEXT is in, so scripts can read it.
 
 ## Privacy
 

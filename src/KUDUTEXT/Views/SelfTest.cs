@@ -355,6 +355,37 @@ namespace Kudutext.Views
                     Expect(j.Outputs.Contains(Path.Combine(_temp, "Interview (2).srt")), "a new name, got " + string.Join(", ", j.Outputs));
                 });
 
+                Step("Commands for scripts (kudutext --transcribe)", () =>
+                {
+                    var talk = Path.Combine(_temp, "Speech.mp3");
+                    File.Copy(mp3, talk);
+                    var folder = Path.Combine(_temp, "From a script");
+                    var output = new StringWriter();
+                    ScriptOutput.Capture = output;
+                    int code, wrong;
+                    try
+                    {
+                        // Away from the window's thread, as a script runs it; the window keeps drawing meanwhile.
+                        Commands.MakeRunner = Program.ScriptRunner;
+                        var run = System.Threading.Tasks.Task.Run(() => Commands.Run(new[] { "--transcribe", talk, "--model", "tiny", "--to", folder, "--as", "vtt,txt" }));
+                        Wait(() => run.IsCompleted, 300);
+                        code = run.Result;
+                        wrong = Commands.Run(new[] { "--transcribe", talk, "--model", "huge" });
+                    }
+                    finally
+                    {
+                        ScriptOutput.Capture = null;
+                        Commands.MakeRunner = null;
+                    }
+                    Note(output.ToString());
+                    Expect(code == ScriptExit.Done, "done: exit code 0, got " + code);
+                    Expect(File.ReadAllText(Path.Combine(folder, "Speech.vtt")).StartsWith("WEBVTT") &&
+                           File.ReadAllText(Path.Combine(folder, "Speech.txt")).IndexOf("country", StringComparison.OrdinalIgnoreCase) >= 0, "the files in the folder asked for");
+                    Expect(output.ToString().Contains("lines in English"), "what was heard");
+                    Expect(wrong == ScriptExit.WrongUse, "a model that isn't there: exit code 2, got " + wrong);
+                    Expect(!Directory.EnumerateFiles(Runner.WorkFolder).Any(), "no work files left");
+                });
+
                 EditorWindow editor = null;
                 Step("Say who is speaking", () =>
                 {

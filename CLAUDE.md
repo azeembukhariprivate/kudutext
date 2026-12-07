@@ -99,6 +99,13 @@ Versions below 1.0 were built and tested by CI but never released.
   `speakers` (names) and each line's `speaker`; SRT gets "Name: ", VTT `<v Name>`, TXT a paragraph per speaker. Check
   text has a speaker per line and renames them. The tests download the model and two recordings with known speakers
   into `tests/KUDUTEXT.Tests/samples-cache` (never commit them).
+- Command line for scripts (1.5): `Core/Commands.cs` (`--transcribe <files>` with `--as`, `--to`, `--model` (also the
+  hidden `tiny`), `--language`, `--translate`, `--speakers [n]` (`Speakers` puts 0 after a bare one); `--languages`). Each
+  file is a `Job` run by `Runner.Do` through `MakeRunner` (`Program.ScriptRunner`; the tests use a stand-in), the kept
+  text removed afterwards; a missing speech or voice model is downloaded first. Exit 0 all done, 1 some, 2 wrong command
+  line, 3 none. Built on the shared `ScriptArgs`/`ScriptOutput` (kudu-common's `Core/Scripting.cs`); `Program.Main` runs
+  it first (no window, no single-copy check). `cli/` is kudu-common's console helper, built in the workflow as
+  `KUDUTEXT.com` and tried from PowerShell and a batch file. Output stays in English.
 - Other languages (1.1): the shared `Lang`/`LangUi` (kudu-common) put each window into the chosen language as it's shown
   (kept as `AppLanguage`; `Language` is the speech language). Texts are in `src/KUDUTEXT/Lang/<code>.txt`, made and
   checked with kudu-common's `tools/lang.py`; the names of the 100 speech languages stay in English. When adding or
