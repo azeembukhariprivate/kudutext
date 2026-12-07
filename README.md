@@ -39,7 +39,7 @@
 **[Download the installer](https://github.com/azeembukhariprivate/kudutext/releases/latest/download/KUDUTEXT-setup.exe)** (`KUDUTEXT-setup.exe`, always the latest version), or get any of these from the [Releases page](https://github.com/azeembukhariprivate/kudutext/releases/latest):
 
 - `KUDUTEXT-x.y.z-setup.exe` installs KUDUTEXT for your Windows account (no administrator rights needed to install).
-- `KUDUTEXT-x.y.z-portable.zip` runs without installing: unzip it anywhere and open `KUDUTEXT.exe`.
+- `KUDUTEXT-x.y.z-portable.zip` runs without installing: unzip it anywhere (a USB stick, say) and open `KUDUTEXT.exe`. It keeps its settings and everything it saves in a `Data` folder next to it, so nothing is left on the PC. The first time, it brings along the settings and files KUDUTEXT already has on that PC. The speech models and FFmpeg are big, so they're downloaded into it again the first time they're needed. (Delete `KUDUTEXT.portable` to have it use Windows' usual places instead.)
 
 Requires 64-bit Windows 10 or 11. The speech models need some space: Fast 141 MB, Good 465 MB, Best 1.4 GB.
 

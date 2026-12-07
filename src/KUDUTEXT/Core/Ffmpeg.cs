@@ -55,7 +55,7 @@ namespace Kudutext.Core
         };
 
         /// <summary>Where FFmpeg is kept once downloaded (%LocalAppData%\KUDUTEXT\FFmpeg).</summary>
-        public static string Folder { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTEXT", "FFmpeg");
+        public static string Folder { get; set; } = Portable.Place("FFmpeg"); // next to the app when portable
         /// <summary>The ffmpeg.exe in that folder.</summary>
         public static string ExePath => Path.Combine(Folder, "ffmpeg.exe");
 

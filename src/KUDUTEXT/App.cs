@@ -33,6 +33,7 @@ namespace Kudutext
         [STAThread]
         public static int Main(string[] args)
         {
+            Portable.Start(); // a portable copy keeps everything next to itself
             // Commands for scripts: no window, and not stopped by an open KUDUTEXT (Core/Commands.cs; --help lists them).
             if (Commands.IsScript(args))
             {

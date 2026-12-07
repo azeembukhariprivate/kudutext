@@ -56,7 +56,7 @@ namespace Kudutext.Core
         public static SpeechModel Find(string id) => All.FirstOrDefault(m => m.Id == id) ?? (id == Tiny.Id ? Tiny : Default);
 
         /// <summary>Where models are kept (the self-test uses its own folder).</summary>
-        public static string Folder { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTEXT", "Models");
+        public static string Folder { get; set; } = Portable.Place("Models"); // next to the app when portable
 
         /// <summary>Where a model is kept on this PC.</summary>
         public static string PathOf(SpeechModel m) => System.IO.Path.Combine(Folder, m.FileName);

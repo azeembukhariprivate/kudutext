@@ -66,7 +66,7 @@ namespace Kudutext.Core
         }
 
         /// <summary>KUDUTEXT's own folder (%LocalAppData%\KUDUTEXT).</summary>
-        public static string Folder { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KUDUTEXT");
+        public static string Folder { get; set; } = Portable.Folder; // "Data" next to the app when portable
         /// <summary>Where the list is kept.</summary>
         public static string ListFile => Path.Combine(Folder, "jobs.json");
 
